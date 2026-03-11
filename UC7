@@ -1,0 +1,90 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * OOPSBannerApp
+ * Displays "OOPS" banner using CharacterPatternMap (UC7)
+ * @author YourName
+ * @version 7.0
+ */
+public class OOPSBannerApp {
+
+    public static void main(String[] args) {
+
+        String word = "OOPS";
+
+        // Build banner row by row
+        for (int row = 0; row < 7; row++) {
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+                CharacterPatternMap pattern = CharacterPatternMap.getPattern(ch);
+                if (pattern != null) {
+                    line.append(pattern.getPattern()[row]).append("  ");
+                }
+            }
+
+            System.out.println(line);
+        }
+    }
+
+    /**
+     * Static Inner Class to manage character-pattern mappings
+     */
+    static class CharacterPatternMap {
+
+        private char character;
+        private String[] pattern;
+
+        private static final Map<Character, CharacterPatternMap> patternMap = new HashMap<>();
+
+        
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        
+        public String[] getPattern() {
+            return pattern;
+        }
+
+       
+        static {
+            patternMap.put('O', new CharacterPatternMap('O', new String[]{
+                    " ** ",
+                    "*  *",
+                    "*  *",
+                    "*  *",
+                    "*  *",
+                    "*  *",
+                    " ** "
+            }));
+
+            patternMap.put('P', new CharacterPatternMap('P', new String[]{
+                    "*** ",
+                    "*  *",
+                    "*  *",
+                    "*** ",
+                    "*   ",
+                    "*   ",
+                    "*   "
+            }));
+
+            patternMap.put('S', new CharacterPatternMap('S', new String[]{
+                    " ***",
+                    "*   ",
+                    "*   ",
+                    " ** ",
+                    "   *",
+                    "   *",
+                    "*** "
+            }));
+        }
+
+        
+        public static CharacterPatternMap getPattern(char ch) {
+            return patternMap.get(Character.toUpperCase(ch));
+        }
+    }
+}
